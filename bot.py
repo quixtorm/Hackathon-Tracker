@@ -383,7 +383,10 @@ def main() -> None:
         sys.exit("BOT_TOKEN missing. Put it in .env (local) or in GitHub repo secrets.")
     me = requests.get(f"{API}/getMe", timeout=20).json()
     if not me.get("ok"):
-        sys.exit(f"Bad BOT_TOKEN: {me}")
+        # never print the token itself, only its shape
+        sys.exit(f"Telegram rejected BOT_TOKEN ({me.get('description')}). It is {len(config.BOT_TOKEN)} "
+                 "characters long; a real token looks like 1234567890:AAx... (about 46 chars). "
+                 "Re-create the BOT_TOKEN secret and paste only the token.")
     log.info("Running as @%s", me["result"]["username"])
     run_once() if "--once" in sys.argv else run_forever()
 

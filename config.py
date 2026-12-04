@@ -17,7 +17,12 @@ def _load_env(path: Path) -> None:
 
 _load_env(ROOT / ".env")
 
-BOT_TOKEN = os.environ.get("BOT_TOKEN", "")
+import re as _re
+
+# Tolerate a token pasted with spaces, quotes, newlines or a "BOT_TOKEN=" prefix
+_raw = os.environ.get("BOT_TOKEN", "")
+_m = _re.search(r"\d{6,}:[A-Za-z0-9_-]{30,}", _raw)
+BOT_TOKEN = _m.group(0) if _m else _raw.strip()
 # Optional: comma-separated chat ids that always get alerts (e.g. your team group).
 # People can also just send /start to the bot to subscribe.
 EXTRA_CHAT_IDS = [c.strip() for c in os.environ.get("CHAT_IDS", "").split(",") if c.strip()]
