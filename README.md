@@ -27,41 +27,34 @@ Sends your team a Telegram message as soon as a new hackathon is announced, so y
   - 🚗 Transport · 🎓 Education · 💰 Finance
 
   Tap a button to see the list.
-- **📱 Mini App:** a page with tabs and track filters. It opens from the **"Hackathons"** button next to the message box, or from "📱 Open the app". It's hosted for free on GitHub Pages (`docs/index.html`).
+- **📱 Mini App (optional):** a page with tabs and track filters (`docs/index.html`). To use it, host it on GitHub Pages and set `WEBAPP_URL`.
 
-## Run it: option A, on GitHub (no server, recommended)
+## Run it: on Railway (always on, recommended)
 
-GitHub Actions runs `python bot.py --once` about every 5 minutes. Each run:
-1. answers new commands,
-2. checks all sources,
-3. sends alerts,
-4. updates `docs/events.json` for the Mini App.
+Railway runs `python bot.py` non-stop (settings in `railway.json`). Buttons answer instantly, Telegram channels are checked every 90 s, websites every 10 min.
 
-Setup:
-1. Create a **public** repository on github.com, for example `hackathon-notifier`. Public repositories get unlimited free Actions minutes; private ones get 2,000 min/month, which isn't enough for checks every 5 minutes.
-2. Push this folder to it.
-   `.env` and `state/` are in `.gitignore`, so your token and your subscribers' chat ids are never uploaded.
-3. Add the token: **Settings → Secrets and variables → Actions → New repository secret**, name `BOT_TOKEN`.
-   Optionally, add a second secret `CHAT_IDS` with your team group's chat id.
-4. Turn on the Mini App:
-   - **Settings → Pages → Deploy from branch → `main` / `docs`**.
-   - Then add an Actions **variable** (not a secret) named `WEBAPP_URL`, set to `https://<your-username>.github.io/hackathon-notifier/`.
-5. **Actions** tab → "Hackathon tracker" → **Run workflow** to start it once. After that it runs on its own.
+1. Go to railway.com and sign in with GitHub. Pick the **Hobby** plan.
+2. Click **New Project → Deploy from GitHub repo** and choose this repository.
+3. Open the service, go to the **Variables** tab and add:
+   - `BOT_TOKEN`: the Telegram bot token from @BotFather
+   - `STATE_DIR` = `/data`
+   - optionally `CHAT_IDS`: your Telegram id or a group id that should always get alerts
+4. Right-click the service → **Attach volume**, mount path `/data`. The bot keeps its memory and subscribers there, so redeploys don't reset them.
+5. Railway deploys on its own. In **Deployments → View logs** you should see `Running as @just_tracker_bot`.
+6. Send `/start` to the bot.
 
-Limits on GitHub:
-- **Alert speed:** alerts arrive within about 5–15 minutes. GitHub's minimum interval is 5 min, and runs sometimes start late.
-- **Chat button delay:** chat buttons answer on the next run (a few minutes). The **Mini App opens instantly**, so it's the main interface in this mode.
-- **Don't run both:** don't run the bot on your PC and on GitHub at the same time, or alerts will be sent twice.
-- **State:** state is kept in the Actions cache. If the cache is ever lost, the bot just re-learns the current list silently. Chat-button subscribers would need to send `/start` again, but `CHAT_IDS` is never lost.
+Every push to GitHub redeploys the bot automatically.
 
-## Run it: option B, on a PC or server (instant)
+**Run only one copy of the bot at a time** (not Railway and your PC together), or alerts will arrive twice.
+
+## Run it: on your PC
 
 1. Install the dependencies:
    ```
    pip install -r requirements.txt
    ```
-2. Copy `.env.example` to `.env` and paste your token. Optionally add `WEBAPP_URL`.
-3. Run `python bot.py`, or double-click `run.bat`. It checks Telegram channels every 90 s and websites every 10 min, and buttons answer instantly.
+2. Copy `.env.example` to `.env` and paste your token.
+3. Run `python bot.py`, or double-click `run.bat`.
 
 ## Commands
 - `/start`: subscribe and show the menu

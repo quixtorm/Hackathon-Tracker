@@ -28,7 +28,9 @@ BOT_TOKEN = _m.group(0) if _m else _raw.strip()
 # People can also just send /start to the bot to subscribe.
 EXTRA_CHAT_IDS = [c.strip() for c in os.environ.get("CHAT_IDS", "").split(",") if c.strip()]
 
-STATE_PATH = ROOT / "state" / "state.json"      # private: seen items, subscribers
+# private: seen items, subscribers. On Railway set STATE_DIR to the volume mount path (e.g. /data)
+# so subscribers survive redeploys.
+STATE_PATH = Path(os.environ.get("STATE_DIR") or ROOT / "state") / "state.json"
 EVENTS_EXPORT = ROOT / "docs" / "events.json"    # public: feeds the Mini App (GitHub Pages)
 
 # URL of the Mini App (GitHub Pages), e.g. https://yourname.github.io/hackathon-notifier/
