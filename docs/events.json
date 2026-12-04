@@ -1,5 +1,5 @@
 {
- "updated": 1796356786,
+ "updated": 1796388676,
  "events": [
   {
    "uid": "tg:ai_alliance_uz/417",
@@ -221,6 +221,21 @@
    "snippet": "",
    "links": [],
    "found": 1796356786
+  },
+  {
+   "uid": "devpost:32319",
+   "category": "bigtech",
+   "title": "ForgeHacks December 2026",
+   "url": "https://forgehacks-december-2026.devpost.com/",
+   "tracks": [],
+   "ai": "allowed",
+   "source": "Devpost",
+   "when": "Dec 20 - 27, 2026",
+   "company": "Claude",
+   "prize": "$ 11,808",
+   "snippet": "",
+   "links": [],
+   "found": 1796388676
   }
  ]
 }
