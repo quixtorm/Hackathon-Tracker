@@ -17,7 +17,7 @@ import config
 import sources
 from filters import Event, judge
 
-logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
+logging.basicConfig(stream=sys.stdout, level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
 log = logging.getLogger("bot")
 API = f"https://api.telegram.org/bot{config.BOT_TOKEN}"
 lock = threading.RLock()
