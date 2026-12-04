@@ -21,7 +21,8 @@ import re as _re
 
 # Tolerate a token pasted with spaces, quotes, newlines or a "BOT_TOKEN=" prefix
 _raw = os.environ.get("BOT_TOKEN", "")
-_m = _re.search(r"\d{6,}:[A-Za-z0-9_-]{30,}", _raw)
+# Telegram tokens are "<digits>:<35 chars>"; exact length also handles a token pasted twice
+_m = _re.search(r"\d{6,12}:[A-Za-z0-9_-]{35}", _raw)
 BOT_TOKEN = _m.group(0) if _m else _raw.strip()
 # Optional: comma-separated chat ids that always get alerts (e.g. your team group).
 # People can also just send /start to the bot to subscribe.
