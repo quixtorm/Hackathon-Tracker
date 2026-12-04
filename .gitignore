@@ -1,0 +1,6 @@
+.env
+state/
+hackathons.db
+*.log
+__pycache__/
+.claude/
